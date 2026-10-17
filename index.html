@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACC CRC Desktop App</title>
+    <!-- เชื่อมโยงไฟล์ Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4285F4">
+    <link rel="apple-touch-icon" href="./icon.png">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f8f9fa;
+            font-family: sans-serif;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- โหลด Google Apps Script Web App ผ่าน iframe -->
+    <iframe src="https://script.google.com/macros/s/AKfycbwsgKWsSEegfu2_PbBT1lUaRFzptku8ArmRdX9_J6r-9x4P1tfI4L42svsQF8g6MZJv/exec" allow="camera; microphone; geolocation"></iframe>
+
+    <script>
+        // ลงทะเบียน Service Worker เพื่อรองรับการติดตั้งเป็น PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker Registered!', reg))
+                    .catch(err => console.log('Service Worker Failed!', err));
+            });
+        }
+    </script>
+</body>
+</html>
